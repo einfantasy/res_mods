@@ -14,9 +14,6 @@
 		<element autoPerfTestGroup="fullscreen_effect" class="lesta.unbound2.UbElement" elementName="FullScreenEffectsContainer" name="ubFullScreenEffects">
 			<properties hitTest="false"/>
 		</element>
-		<element class="lesta.unbound2.UbElement" elementName="ModuleStateViewer" name="unbound2ModuleStateViewer">
-			<properties hitTest="true"/>
-		</element>
 		<element class="lesta.unbound2.UbElement" elementName="SM_WorldSmokeMarkersContainer" name="unbound2WorldSmokeMarkersContainer">
 			<properties hitTest="false"/>
 		</element>
@@ -51,9 +48,6 @@
 		<element autoPerfTestGroup="crosshair" class="lesta.unbound2.UbElement" elementName="CrosshairContainer" name="crosshairFull" url="crosshair_screen.swf,crosshair_info.swf,gun_marker.swf">
 			<properties hitTest="false"/>
 		</element>
-		<element class="lesta.unbound2.UbElement" elementName="PenetrationCalculator" name="unbound2PenetrationCalculator">
-			<properties hitTest="true"/>
-		</element>
 		<element autoPerfTestGroup="tactical_map" class="lesta.unbound2.UbElement" elementName="TacticalMapHelpElement" name="tacticalMapHelp"/>
 		<element autoPerfTestGroup="flyoff_damage" class="FlyOffDamageClip" name="flyOffDamage" url="flyoffdamage.swf">
 			<fixedRect height="1" width="1" x="0" y="0"/>
@@ -75,9 +69,6 @@
 			<properties hitTest="true"/>
 		</element>
 		<element class="lesta.unbound2.UbElement" elementName="RegenAssistantUb2" name="unbound2RegenAssistantUb2">
-			<properties hitTest="true"/>
-		</element>
-		<element class="lesta.unbound2.UbElement" elementName="BuildViewer" name="unbound2BuildViewer">
 			<properties hitTest="true"/>
 		</element>
 		<element autoPerfTestGroup="header" class="lesta.libs.unbound.UnboundElement" name="ubMainHudPC">
