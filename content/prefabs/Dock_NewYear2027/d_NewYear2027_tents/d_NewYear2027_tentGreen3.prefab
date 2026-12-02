@@ -1,0 +1,580 @@
+{
+	"rootNode": {
+		"name": "LBM077_NY27_TentModules_Tent1Front1",
+		"components": {
+			"Model component": {
+				"Model path": "content/location/building/military/LBM077_NY27_TentModules_Tent2MainGreen/LBM077_NY27_TentModules_Tent2MainGreen.model"
+			}
+		},
+		"children": {
+			"c7c2c19a": {
+				"name": "LBM077_NY27_TentModules_Tent1Front2",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/building/military/LBM077_NY27_TentModules_Tent2Front2Green/LBM077_NY27_TentModules_Tent2Front2Green.model"
+					}
+				}
+			},
+			"21ed4d1c": {
+				"name": "LBM077_NY27_TentModules_Tent1Front2 (1)",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD623_NY27_LightsDecorum_Tents_DIY/LMD623_NY27_LightsDecorum_Tents_DIY.model"
+					}
+				}
+			},
+			"3a08be97": {
+				"transform": [
+					[
+						-0.9999998211860657,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						-0.9999998211860657,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						0.0,
+						1.0
+					]
+				],
+				"name": "LBM077_NY27_TentModules_Tent1Front4",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/building/military/LBM077_NY27_TentModules_Tent2Front4Green/LBM077_NY27_TentModules_Tent2Front4Green.model"
+					}
+				}
+			},
+			"74f49406": {
+				"transform": [
+					[
+						0.6823220252990723,
+						0.0,
+						0.586885392665863,
+						0.0
+					],
+					[
+						0.0,
+						0.9000000357627869,
+						0.0,
+						0.0
+					],
+					[
+						-0.586885392665863,
+						0.0,
+						0.6823220252990723,
+						0.0
+					],
+					[
+						-0.07556802034378052,
+						-0.00011650470696622506,
+						-0.08638844639062881,
+						0.9999998807907104
+					]
+				],
+				"name": "LMD607_NY27_StoveExhaust",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD607_NY27_Stove/LMD607_NY27_Stove.model"
+					}
+				}
+			},
+			"22f8ff1c": {
+				"transform": [
+					[
+						1.0,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						1.0,
+						0.0
+					],
+					[
+						-0.09682837873697281,
+						0.0,
+						-0.203865647315979,
+						1.0
+					]
+				],
+				"name": "LMD606_NY27_Lamp",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD606_NY27_Lamp/LMD606_NY27_Lamp.model"
+					}
+				}
+			},
+			"2423b1d6": {
+				"transform": [
+					[
+						1.0,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						1.0,
+						0.0
+					],
+					[
+						-0.07209143042564392,
+						0.0,
+						-0.1808413565158844,
+						1.0
+					]
+				],
+				"name": "LMD606_NY27_Lamp (1)",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD606_NY27_Lamp/LMD606_NY27_Lamp.model"
+					}
+				}
+			},
+			"4da04354": {
+				"transform": [
+					[
+						1.0,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						1.0,
+						0.0
+					],
+					[
+						0.07046778500080109,
+						9.439099502017712e-10,
+						-0.17884255945682526,
+						1.0
+					]
+				],
+				"name": "LMD606_NY27_Lamp (2)",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD606_NY27_Lamp/LMD606_NY27_Lamp.model"
+					}
+				}
+			},
+			"964ce50b": {
+				"transform": [
+					[
+						-0.21563413739204407,
+						-0.16248609125614166,
+						7.450580596923828e-9,
+						0.0
+					],
+					[
+						-0.27080968022346497,
+						0.3593898117542267,
+						-7.450580596923828e-9,
+						0.0
+					],
+					[
+						1.043081283569336e-7,
+						1.1760784346392938e-8,
+						-0.6750003099441528,
+						0.0
+					],
+					[
+						-0.056920528411865234,
+						0.1160384863615036,
+						0.05620574951171875,
+						0.9999997615814209
+					]
+				],
+				"name": "LMC320_Ota_S_Patch_06",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/city/LMC320_Ota_S_Patch_04/LMC320_Ota_S_Patch_04.model"
+					}
+				}
+			},
+			"3055795c": {
+				"transform": [
+					[
+						-0.12938036024570465,
+						-0.09749149531126022,
+						1.862645149230957e-9,
+						0.0
+					],
+					[
+						-0.1624857634305954,
+						0.21563363075256348,
+						-7.450580596923828e-9,
+						0.0
+					],
+					[
+						0.0,
+						4.478300397181556e-9,
+						-0.24299998581409454,
+						0.0
+					],
+					[
+						-0.04399394989013672,
+						0.12714415788650513,
+						-0.11759185791015625,
+						0.9999997019767761
+					]
+				],
+				"name": "LMC320_Ota_S_Patch_06 (1)",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/city/LMC320_Ota_S_Patch_03/LMC320_Ota_S_Patch_03.model"
+					}
+				}
+			},
+			"8aa16561": {
+				"transform": [
+					[
+						0.35556429624557495,
+						-0.2758144438266754,
+						-7.450580596923828e-9,
+						0.0
+					],
+					[
+						0.27581438422203064,
+						0.3555643856525421,
+						1.4901161193847656e-8,
+						0.0
+					],
+					[
+						-1.1175870895385742e-8,
+						6.952167286300437e-9,
+						0.4199998378753662,
+						0.0
+					],
+					[
+						0.06381988525390625,
+						0.1136014312505722,
+						-0.0272369384765625,
+						0.9999995231628418
+					]
+				],
+				"name": "LMC320_Ota_S_Patch_07",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/city/LMC320_Ota_S_Patch_06/LMC320_Ota_S_Patch_06.model"
+					}
+				}
+			},
+			"a3e18fea": {
+				"transform": [
+					[
+						1.0,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						1.0,
+						0.0
+					],
+					[
+						-0.07845641672611237,
+						0.19196142256259918,
+						-0.08303037285804749,
+						1.0
+					]
+				],
+				"name": "FX",
+				"components": {
+					"Effect component": {
+						"Effect path": "particles/env_pipe_smoke2.xml",
+						"Intensities": [
+							2.0,
+							1.0,
+							0.14000000059604645,
+							0.3089999854564667,
+							0.5070000290870667,
+							0.7419999837875366
+						]
+					}
+				}
+			},
+			"c0f7c224": {
+				"transform": [
+					[
+						0.004242101218551397,
+						0.0,
+						-0.999987781047821,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.999987781047821,
+						0.0,
+						0.004242101218551397,
+						0.0
+					],
+					[
+						-0.04647607356309891,
+						0.005371825769543648,
+						0.05178690329194069,
+						1.0
+					]
+				],
+				"name": "LMD612_NY27_Bed",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD612_NY27_Bed/LMD612_NY27_Bed.model"
+					}
+				}
+			},
+			"255f8e2e": {
+				"transform": [
+					[
+						0.00424210075289011,
+						0.0,
+						-0.999987781047821,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.999987781047821,
+						0.0,
+						0.00424210075289011,
+						0.0
+					],
+					[
+						0.06295302510261536,
+						0.005371825769543648,
+						0.02327234297990799,
+						1.0
+					]
+				],
+				"name": "LMD612_NY27_Bed (1)",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD612_NY27_Bed/LMD612_NY27_Bed.model"
+					}
+				}
+			},
+			"da6d9fba": {
+				"transform": [
+					[
+						1.0,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						1.0,
+						0.0
+					],
+					[
+						0.07742245495319366,
+						-1.0673582906406409e-8,
+						-0.20981062948703766,
+						1.0
+					]
+				],
+				"name": "LMD626_NY27_Objects_Cookie1Basket",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD626_NY27_Objects_Cookie1Basket/LMD626_NY27_Objects_Cookie1Basket.model"
+					}
+				}
+			},
+			"b14eb8": {
+				"transform": [
+					[
+						1.0,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						1.0,
+						0.0
+					],
+					[
+						0.04412955790758133,
+						1.09867963615784e-8,
+						-0.1927194744348526,
+						1.0
+					]
+				],
+				"name": "LMD626_NY27_Objects_CinnabonBasket",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD626_NY27_Objects_CinnabonBasket/LMD626_NY27_Objects_CinnabonBasket.model"
+					}
+				}
+			},
+			"c341ebf1": {
+				"transform": [
+					[
+						1.0,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						1.0,
+						0.0
+					],
+					[
+						-0.06163696199655533,
+						-7.450580596923828e-9,
+						-0.21438747644424438,
+						1.0
+					]
+				],
+				"name": "LMD626_NY27_Objects_Caldron",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD626_NY27_Objects_Caldron/LMD626_NY27_Objects_Caldron.model"
+					}
+				}
+			},
+			"37901240": {
+				"transform": [
+					[
+						-0.26447048783302307,
+						0.0,
+						0.9643928408622742,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						-0.9643928408622742,
+						0.0,
+						-0.26447048783302307,
+						0.0
+					],
+					[
+						-0.09011853486299515,
+						0.0,
+						-0.23027917742729187,
+						1.0
+					]
+				],
+				"name": "LMD626_NY27_Objects_MugClay",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD626_NY27_Objects_MugClay/LMD626_NY27_Objects_MugClay.model"
+					}
+				}
+			},
+			"2efe97e0": {
+				"transform": [
+					[
+						-0.9449787735939026,
+						0.0,
+						0.32712817192077637,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						-0.32712817192077637,
+						0.0,
+						-0.9449787735939026,
+						0.0
+					],
+					[
+						-0.0507366769015789,
+						9.059819561230142e-11,
+						-0.23042985796928406,
+						1.0
+					]
+				],
+				"name": "LMD626_NY27_Objects_MugClay (1)",
+				"components": {
+					"Model component": {
+						"Model path": "content/location/misc/decoration/LMD626_NY27_Objects_MugClay/LMD626_NY27_Objects_MugClay.model"
+					}
+				}
+			}
+		}
+	}
+}
