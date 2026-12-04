@@ -38,7 +38,7 @@
 )
 
 (def element SimpleUIListTeamStructureRow (	_collection:gfx, _cellWidths:dict, _isBattleStats:bool, _isAnimShown:bool,
-											_isMirrored:bool = false, _isDynamicDivisionsEnabled:bool = false)
+											_isMirrored:bool = false, _isDynamicDivisionsEnabled:bool = false, _hasEnemyTeam:bool = true)
 	(scope
 		(event evStartShow)
 		(event evNewInviteCount)
@@ -202,6 +202,7 @@
 	
 	(element PlayerMenuAndTooltipsContainer
 		_playerId="id"
+		_isSingleTeam = "!_hasEnemyTeam"
 		(class $TeamRowLine)
 	)
 
