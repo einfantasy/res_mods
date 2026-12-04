@@ -1,4 +1,4 @@
-13533442
+13699747
 C	Action
 C	ActiveDebugBlockNode
 C	ArrayTweenInfo
@@ -1160,6 +1160,7 @@ C	lesta.constants.shared.EVENT_HUB_OPERATIONS
 C	lesta.constants.shared.EVENT_HUB_SEASON_IDS
 C	lesta.constants.shared.EVENT_HUB_STATISTICS
 C	lesta.constants.shared.EVENT_LOG_ITEM_RENDERERS
+C	lesta.constants.shared.EVENT_PASS_CHAPTERS
 C	lesta.constants.shared.EXCHANGE_EXP_INSET
 C	lesta.constants.shared.EXPLORING_ACHIEVEMENT
 C	lesta.constants.shared.EXTERIOR_ACTIONS
@@ -1248,6 +1249,7 @@ C	lesta.constants.shared.NATIONS_EMBLEM
 C	lesta.constants.shared.NAVAL_BASE_AREA_GUID
 C	lesta.constants.shared.NAVAL_BASE_AREA_TYPE
 C	lesta.constants.shared.NEWBIE_QUESTS_INFORMER_TYPES
+C	lesta.constants.shared.NEW_YEAR_STATISTICS_EVENTS
 C	lesta.constants.shared.NY_DECORATION_SLOT_POSITION
 C	lesta.constants.shared.NY_DECORATION_TYPE
 C	lesta.constants.shared.NY_EVENT_TYPE

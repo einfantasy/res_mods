@@ -92,6 +92,7 @@
 					<bind name="watchDH" value="'shipInfo'; ['shipEntity.ship.evUpdate', 'shipEntity.ship.evCurrentSkinChanged']; shipEntity.ship"/>
 					<bind name="collectionDH" value="CC.ownShip; 'playerShips'"/>
 					<bind name="watchDH" value="'canEquipCamouflage'; ['shipEntity.ownShip.evUpdateConfig']; shipEntity.ownShip.canEquipCamouflage"/>
+					<bind name="watch" value="'areExteriorsAvailable'; (shipInfo.tagsMask &amp; (1 &lt;&lt; SC.Ships.SHIP_TAG.HIDE_EXTERIORS)) == 0"/>
 					<bind name="collectionDH" value="CC.battleType; 'selectedBattleTypes'; 'selected'"/>
 					<bind name="watch" value="'selectedBattleType'; selectedBattleTypes[0].battleType.type"/>
 					<bind name="primaryEntityDH" value="'featureEntity_17'; CC.accountFeature; SC.Common.ACCOUNT_FEATURE.BIT_MASKS[17]"/>
@@ -204,7 +205,11 @@
 							<bind name="watchDH" value="'unseenEventModernizationsCount'; ['unseenEventModernizations.newContent.evCountChanged']; unseenEventModernizations.newContent.count"/>
 							<bind name="watchDH" value="'dockShipNation'; ['dockShipEntity.ship.evUpdate']; dockShipEntity == null ? '' : dockShipEntity.ship.nation"/>
 							<bind name="watch" value="'isNewEventModernization'; unseenEventModernizationsCount &gt; 0 &amp;&amp; dockShipNation == SC.Common.NATION.EVENTS"/>
-							<bind name="watch" value="'isNewModulesMarker'; (feature_17 == 'new') ||             (feature_14 == 'new') ||             (feature_12 == 'new' &amp;&amp; (modernizationCollection.length &gt; 0) ||             unseenItemCount != 0 ||             isNewGameplayFeatures ||             isNewDockCardSelector ||             isNewLimitedAmmo ||             isNewEventModernization)"/>
+							<bind name="primaryEntityDH" value="'unseenEventModules'; CC.newContent; SC.Common.CONTENT_CATEGORY.MODULE"/>
+							<bind name="watchDH" value="'unseenEventModulesCount'; ['unseenEventModules.newContent.evCountChanged']; unseenEventModules.newContent.count"/>
+							<bind name="watch" value="'isEventEquipmentScreen'; portLockedByEvent &amp;&amp; !!eventLobbyExtra['eventShipIDs'] &amp;&amp; shipId == eventLobbyExtra['eventShipIDs']"/>
+							<bind name="watch" value="'isEquipmentUnavailable'; dockShipInfo.group == SC.Ships.SHIP_GROUPS.EVENT"/>
+							<bind name="watch" value="'isNewModulesMarker'; isEventEquipmentScreen ? unseenEventModulesCount &gt; 0                   : !isEquipmentUnavailable &amp;&amp; (                    (feature_17 == 'new') ||                    (feature_14 == 'new') ||                    (feature_12 == 'new' &amp;&amp; modernizationCollection.length &gt; 0) ||                    unseenItemCount != 0 ||                    isNewGameplayFeatures ||                    isNewDockCardSelector ||                    isNewLimitedAmmo ||                    isNewEventModernization)"/>
 							<bind name="watch" value="'isSignalsExpired'; doesShipHaveExpiredSignals &amp;&amp; currentPortSubroute != SC.Ui_windows.ROUTE.MANAGEMENT"/>
 							<bind name="name" value="'moduleTabBlock'"/>
 							<bind name="action" value="'click'; 'featureSeen'; {featureIndex: SC.Common.ACCOUNT_FEATURE.NATIONS_TREE}"/>
@@ -256,7 +261,7 @@
 							<bind name="firstEntityDH" value="'installedCamouflageEntity'; CC.installedCamouflage"/>
 							<bind name="watchDH" value="'exteriorsInStorage'; ['installedCamouflageEntity.countComponent.evUpdate']; installedCamouflageEntity.countComponent.value"/>
 							<bind name="watch" value="'isCamouflageExpired'; !!installedCamouflageEntity ? exteriorsInStorage == 0                    : false"/>
-							<bind name="watch" value="'isCamouflageAttentionMarkerVisible'; isCamouflageExpired &amp;&amp; !(currentPortSubroute == SC.Ui_windows.ROUTE.EXTERIOR)"/>
+							<bind name="watch" value="'isCamouflageAttentionMarkerVisible'; areExteriorsAvailable &amp;&amp; isCamouflageExpired &amp;&amp; !(currentPortSubroute == SC.Ui_windows.ROUTE.EXTERIOR)"/>
 							<bind name="watch" value="'isNewExteriorMarker'; canEquipCamouflage == true &amp;&amp; feature_15 == 'new'"/>
 							<bind name="action" value="'click'; 'featureSeen'; {featureIndex: SC.Common.ACCOUNT_FEATURE.EXT_CAMOUFLAGE}"/>
 							<block>

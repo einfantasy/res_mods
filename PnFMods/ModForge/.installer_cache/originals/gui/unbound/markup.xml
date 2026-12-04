@@ -3359,6 +3359,8 @@
 		<bind name="watchDH" value="'isInPreview'; ['routeEntityisInPreview.route.evIsActiveChanged']; routeEntityisInPreview.route.isActive"/>
 		<bind name="primaryEntityDH" value="'battlePassResearchEntity'; CC.splitRunTest; 'BattlePass_Research'"/>
 		<bind name="watchDH" value="'isEndSeasonOfferDeactivated'; ['battlePassResearchEntity.splitRunTest.evDataChanged']; battlePassResearchEntity.splitRunTest.data.isEndSeasonOfferDeactivated"/>
+		<bind name="firstEntityDH" value="'battlePassCurrentLevelEntity'; CC.battlePassCurrentLevel"/>
+		<bind name="watch" value="'isPostProgressionReached'; !!battlePassCurrentLevelEntity.battlePassPostProgressionLevel"/>
 		<bind name="firstEntityDH" value="'battlePassEntity'; CC.battlePass"/>
 		<bind name="watchDH" value="'type';						['battlePassEntity.battlePass.evChanged']; battlePassEntity.battlePass.type"/>
 		<bind name="watchDH" value="'battlePassId';				['battlePassEntity.battlePass.evChanged']; battlePassEntity.battlePass.id"/>
@@ -3369,6 +3371,10 @@
 		<bind name="watch" value="'timeLeft'; finishTime - serverTime"/>
 		<bind name="watch" value="'unifiedStatus'; timeLeft &lt; 86400	? SC.Ui_styles.UNIFIED_STATUS.DATE_ATTENTION
 															: SC.Ui_styles.UNIFIED_STATUS.DATE"/>
+		<bind name="watch" value="'isMultiStageBP'; isIn(battlePassId, SC.Ui_common.EVENT_PASS_CHAPTERS.ALL)"/>
+		<bind name="watch" value="'header'; isMultiStageBP	? 'IDS_BATTLEPASS_TITLE_' + SC.Ui_common.EVENT_PASS_CHAPTERS.VALUE_TO_NAME[battlePassId]
+												: 'IDS_BATTLEPASS_TITLE'"/>
+		<bind name="watch" value="'background'; 'url:../battlepass/bg/' + (isMultiStageBP ? battlePassId : 'default') + '.jpg'"/>
 		<bind name="request" value="'addedToStage'; !isEndSeasonOfferDeactivated &amp;&amp; isEndSeasonOfferAvailable ? 'showBattlePassFastRewardsSale' : null"/>
 		<bind name="transition" value="isInPreview; 0.2; {alpha: 1}; {alpha: 0}"/>
 		<bind name="style" value="'hitTest'; !isInPreview"/>
@@ -3377,7 +3383,7 @@
 			<bind name="appear" value="'startShow'; 0.2; 0; {alpha: 0}; {alpha: 1}"/>
 			<bind name="appear" value="'startHide'; 0.2; 0.2; {alpha: 1}; {alpha: 0}"/>
 			<styleClass value="$FullsizeAbsolute"/>
-			<bind name="instance" value="'BackgroundAnimatedSwitcher'; { _bgSymbol: 'url:../battlepass/bg/default.jpg'}"/>
+			<bind name="instance" value="'BackgroundAnimatedSwitcher'; { _bgSymbol: background}"/>
 		</block>
 		<block>
 			<bind name="appear" value="'addedToStage'; 0; 0; {alpha: 0}; {alpha: 0}; SC.Common.EASING_FUNCTIONS.OUT_QUAD"/>
@@ -3389,7 +3395,7 @@
 			<bind name="instance" value="'ModalWindowHeaderFullSize'; {	_hideDivider: true,
 														_paddingRight: '48px',
 														_paddingLeft: '48px',
-														_windowName: 'IDS_BATTLEPASS_TITLE',
+														_windowName: header,
 														_backButtonText: 'IDS_RETURN_TO_DOCK',
 														_request: 'goToPort'}"/>
 		</block>
@@ -3423,6 +3429,15 @@
 				<bind name="instance" value="'StatusLine'; {	_unifiedStatus: unifiedStatus,
 											_text: subst('IDS_SUBST_NY_BATTLEPASS_STATUS_TIME',
 													[], {timeLeft: formattedFinishTime})}"/>
+			</block>
+			<block>
+				<bind name="visible" value="isPostProgressionReached"/>
+				<style>
+					<marginLeft value="24px"/>
+				</style>
+				<bind name="instance" value="'StatusLine'; {	_text: 'IDS_BATTLEPASS_CHAPTER_STATUS_COMPLETE',
+												_unifiedStatus: SC.Ui_styles.UNIFIED_STATUS.CHECK
+											}"/>
 			</block>
 			<block>
 				<style>
@@ -3507,9 +3522,10 @@
 		<bind name="catch" value="'evRewardBannerClicked'"/>
 		<bind name="dispatch" value="'evRunProgressAnimation'; 'evProgressRise'; {}; SC.Common.UBSCOPE_EVENT_DIRECTIONS.DOWN"/>
 		<bind name="dispatch" value="'evRewardBannerClicked'; 'evScrollToFeaturedReward'; { _featuredRewardLevel: _featuredRewardLevel}; SC.Common.UBSCOPE_EVENT_DIRECTIONS.DOWN"/>
+		<bind name="watch" value="'bannersWidth'; 2 * (256 + 32)"/>
 		<bind name="watch" value="'levelsWidth'; 256 + (battlePassLevelCollection.length - 1) * 128"/>
-		<bind name="watch" value="'levelsMarginsWidth'; (battlePassLevelCollection.length - 2 - battlePassLevelCollection.length / 5) * 4 + (battlePassLevelCollection.length / 5 + 2) * 16 + 16"/>
-		<bind name="watch" value="'maxCarouselContentWidth'; levelsWidth + levelsMarginsWidth"/>
+		<bind name="watch" value="'levelsMarginsWidth'; ((battlePassLevelCollection.length - 2 - (battlePassLevelCollection.length / 5)) * 4) + (battlePassLevelCollection.length / 5 + 1) * 16"/>
+		<bind name="watch" value="'maxCarouselContentWidth'; bannersWidth + levelsWidth + levelsMarginsWidth"/>
 		<bind name="primaryEntityDH" value="'isBlurEnabledEntity'; CC.preference; 'graphics.GUI.blur'"/>
 		<bind name="watchDH" value="'isBlurEnabled'; ['isBlurEnabledEntity.preference.evValueChanged']; isBlurEnabledEntity.preference.value"/>
 		<bind name="primaryEntityDH" value="'contrastEntity'; CC.preference; 'graphics.GUI.contrast'"/>
@@ -3519,6 +3535,11 @@
 		<bind name="watch" value="'isSmallHeight'; stageHeight &lt; 1020"/>
 		<bind name="watch" value="'isSmallWidth'; stageWidth &lt; 1710"/>
 		<bind name="watch" value="'isLowResolution'; isSmallHeight || isSmallWidth"/>
+		<styleClass value="$Fullsize"/>
+		<style>
+			<width value="100%"/>
+			<align value="center"/>
+		</style>
 		<bind name="var" value="{
 			minBannerWidth: 260,
 			minBannerHeight: 112,
@@ -3788,6 +3809,9 @@
 	</block>
 	<block className="BattlePassProgressWithRewards">
 		<bind name="controller" value="'lesta.unbound.controls.UbCarouselController'"/>
+		<bind name="firstEntityDH" value="'battlePassEntity'; CC.battlePass"/>
+		<bind name="watchDH" value="'battlePassId'; ['battlePassEntity.battlePass.evChanged']; battlePassEntity.battlePass.id"/>
+		<bind name="watch" value="'isFirstChapterActive'; battlePassId == SC.Ui_common.EVENT_PASS_CHAPTERS.CHAPTER_1"/>
 		<bind name="catch" value="'evScrollToFeaturedReward'"/>
 		<bind name="stageSize"/>
 		<bind name="scrollController" value="'BpCarousel'; 0"/>
@@ -3800,7 +3824,7 @@
 		<bind name="primaryEntityDH" value="'previousLevelEntity'; CC.battlePassLevel; currentLevel - 1"/>
 		<bind name="watch" value="'previousLevelEntityId'; previousLevelEntity.id"/>
 		<bind name="collectionDH" value="CC.battlePassLevel; 'levelsList'"/>
-		<bind name="watch" value="'carouselColumnsOnScreen'; stageWidth / 128"/>
+		<bind name="watch" value="'carouselColumnsOnScreen'; !isFirstChapterActive ? stageWidth / 128 - stageWidth / 288 : stageWidth / 128"/>
 		<bind name="watch" value="'halfTheColumns'; math.floor(carouselColumnsOnScreen / 2)"/>
 		<bind name="watch" value="'unfinishedLevelModifier'; currentPoints ? 1 : 0"/>
 		<bind name="watch" value="'carouselScrollIndex'; (currentLevel - 1) - halfTheColumns"/>
@@ -3839,8 +3863,15 @@
 			<wheelScrollSpeed value="128"/>
 			<itemHeight value="100%"/>
 		</style>
+		<block>
+			<bind name="instance" value="'BattlePassChapterBanner'; {_isFirstChapter: true}"/>
+		</block>
+		<block>
+			<bind name="instance" value="'BattlePassChapterBanner'; !isFirstChapterActive ? {} : null"/>
+		</block>
 		<bind name="repeat" value="battlePassLevelCollection; 'BattlePassLevel'; {	_selectedLevelId:	_selectedLevelId,
 																	_numberOfLevels:	battlePassLevelCollection.length}"/>
+		<bind name="instance" value="'BattlePassChapterBanner'; isFirstChapterActive ? {} : null "/>
 	</block>
 	<block className="BattlePassLevel">
 		<bind name="dataRefDH" value="'battlePassLevelEntity'; '$dataRef.ref'"/>
@@ -4484,6 +4515,200 @@
 			</block>
 		</block>
 	</block>
+	<block className="BattlePassChapterBanner">
+		<bind name="controller" value="'lesta.unbound.controls.UbInteractiveController'"/>
+		<bind name="firstEntityDH" value="'battlePassEntity'; CC.battlePass"/>
+		<bind name="watchDH" value="'battlePassId'; ['battlePassEntity.battlePass.evChanged']; battlePassEntity.battlePass.id"/>
+		<bind name="watchDH" value="'finishTime'; ['battlePassEntity.battlePass.evChanged']; battlePassEntity.battlePass.finishTime"/>
+		<bind name="countdown" value="finishTime; 'formattedFinishTime'; 'HIGHEST,WITH_DAYS';"/>
+		<bind name="serverTime" value="'serverTime'"/>
+		<bind name="watch" value="'timeLeft'; finishTime - serverTime"/>
+		<bind name="watch" value="'isFirstChapterActive'; battlePassId == SC.Ui_common.EVENT_PASS_CHAPTERS.CHAPTER_1"/>
+		<bind name="watch" value="'isPreviousChapter'; _isFirstChapter &amp;&amp; !isFirstChapterActive"/>
+		<bind name="watch" value="'isCurrentChapter'; _isFirstChapter &amp;&amp; isFirstChapterActive"/>
+		<bind name="watch" value="'isNextChapter'; !_isFirstChapter &amp;&amp; isFirstChapterActive"/>
+		<bind name="watch" value="'header'; _isFirstChapter	? 'IDS_BATTLEPASS_PROGRESSION_BANNER_TITLE_CHAPTER_1'
+												: 'IDS_BATTLEPASS_PROGRESSION_BANNER_TITLE_CHAPTER_2'"/>
+		<bind name="watch" value="'unifiedStatus'; isNextChapter	? SC.Ui_styles.UNIFIED_STATUS.DATE
+														: SC.Ui_styles.UNIFIED_STATUS.DEFAULT"/>
+		<bind name="watch" value="'status';	isNextChapter		? subst('IDS_SUBST_BATTLEPASS_PROGRESSION_CHAPTER_BANNER_AVAILABLE_IN', [], {timeLeft: formattedFinishTime}) :
+							isPreviousChapter	? 'IDS_BATTLEPASS_PROGRESSION_CHAPTER_BANNER_COMPLETED'
+													: 'IDS_BATTLEPASS_PROGRESSION_CHAPTER_BANNER_CURRENT'"/>
+		<bind name="watch" value="'tooltipHeader'; _isFirstChapter	? 'IDS_BATTLEPASS_PROGRESSION_BANNER_TOOLTIP_TITLE_CHAPTER_1'
+															: 'IDS_BATTLEPASS_PROGRESSION_BANNER_TOOLTIP_TITLE_CHAPTER_2'"/>
+		<bind name="watch" value="'tooltipDescription'; _isFirstChapter	? 'IDS_BATTLEPASS_PROGRESSION_BANNER_TOOLTIP_DESCRIPTION_CHAPTER_1'
+																: 'IDS_BATTLEPASS_PROGRESSION_BANNER_TOOLTIP_DESCRIPTION_CHAPTER_2'"/>
+		<style>
+			<marginLeft value="16px"/>
+			<marginRight value="16px"/>
+			<marginTop value="16px"/>
+		</style>
+		<block>
+			<style>
+				<width value="100%"/>
+				<height value="64px"/>
+				<hitTest value="false"/>
+				<align value="center|middle"/>
+			</style>
+			<block>
+				<styleClass value="$FullsizeAbsolute"/>
+				<style>
+					<background9Slice value="[2, 2]"/>
+				</style>
+			</block>
+			<bind name="style" value="'backgroundImage'; isNextChapter	? rollOver	? 'url:../battlepass/chapters/header/locked_over.png'
+																				: 'url:../battlepass/chapters/header/locked.png'
+														: rollOver	? 'url:../battlepass/chapters/header/default_over.png'
+																				: 'url:../battlepass/chapters/header/default.png'"/>
+			<block>
+				<style>
+					<width value="100%"/>
+					<height value="32px"/>
+					<align value="center|middle"/>
+				</style>
+				<block type="text">
+					<styleClass value="$TextDefaultBold19NM"/>
+					<bind name="alpha" value="isPreviousChapter ? 0.5 : 0.9"/>
+					<bind name="text" value="header"/>
+				</block>
+			</block>
+			<block>
+				<style>
+					<width value="100%"/>
+					<height value="32px"/>
+					<align value="center|middle"/>
+				</style>
+				<bind name="alpha" value="isPreviousChapter ? 0.5 : 0.75"/>
+				<bind name="instance" value="'StatusLine'; {	_unifiedStatus: unifiedStatus,
+													_text: status }"/>
+				<style>
+					<flow value="horizontal"/>
+				</style>
+			</block>
+		</block>
+		<block>
+			<style>
+				<width value="256px"/>
+				<height value="260px"/>
+				<marginTop value="8px"/>
+			</style>
+			<block>
+				<styleClass value="$MiddleVHAbsolutely"/>
+				<style>
+					<width value="288px"/>
+					<height value="292px"/>
+					<backgroundSize value="cover"/>
+				</style>
+				<bind name="style" value="'backgroundImage'; _isFirstChapter ? 'url:../battlepass/chapters/chapter_1.png'
+																: 'url:../battlepass/chapters/chapter_2.png'"/>
+				<bind name="colorTransform" value="isNextChapter || isPreviousChapter	? {	redMultiplier:0.6,
+																				greenMultiplier:0.6,
+																				blueMultiplier:0.6}
+																			: {}"/>
+			</block>
+		</block>
+		<bind name="tooltip" value="'BattlePassChapterBannerTooltip'; {	_header: tooltipHeader,
+																_unifiedStatus: unifiedStatus,
+																_status: status,
+																_description: tooltipDescription}"/>
+	</block>
+	<block className="BattlePassChapterBannerTooltip">
+		<styleClass value="$DefaultTooltipBehaviour"/>
+		<style>
+			<width value="300px"/>
+			<hitTest value="false"/>
+		</style>
+		<bind name="primaryEntityDH" value="'_blurEntity'; CC.preference; 'graphics.GUI.blur'"/>
+		<bind name="watchDH" value="'isBlurOptionEnabled'; ['_blurEntity.preference.evValueChanged']; _blurEntity.preference.value"/>
+		<bind name="primaryEntityDH" value="'_contrastEntity'; CC.preference; 'graphics.GUI.contrast'"/>
+		<bind name="watchDH" value="'isUIContrastOptionEnabled'; ['_contrastEntity.preference.evValueChanged']; _contrastEntity.preference.value"/>
+		<bind name="firstEntityDH" value="'windowManagerEntity'; CC.windowManager"/>
+		<bind name="watchDH" value="'windowQueue'; 	['windowManagerEntity.windowManager.evChanged']; windowManagerEntity.windowManager.windowQueue"/>
+		<bind name="watch" value="'isInBattle'; isIn('Battle', windowQueue)"/>
+		<bind name="watch" value="'isHighContrast'; isInBattle || isUIContrastOptionEnabled || !(isBlurOptionEnabled)"/>
+		<bind name="dispatch" value="'Tooltip.selfOpened'; 'startShow'; {}; SC.Common.UBSCOPE_EVENT_DIRECTIONS.DOWN"/>
+		<bind name="dispatch" value="'Tooltip.selfClosed'; 'startHide'; {}; SC.Common.UBSCOPE_EVENT_DIRECTIONS.DOWN"/>
+		<block>
+			<styleClass value="$FullsizeAbsolute"/>
+			<style>
+				<margin value="-1px"/>
+			</style>
+			<block>
+				<styleClass value="$FullsizeAbsolute"/>
+				<bind name="instance" value="'TooltipSystemBlur'; !(isHighContrast) ? {} : null"/>
+			</block>
+			<block>
+				<bind name="visible" value="!(isHighContrast)"/>
+				<styleClass value="$FullsizeAbsolute"/>
+				<style>
+					<backgroundImage value="url:../service_kit/panel_backgrounds/hint_panel.png"/>
+					<background9Slice value="[3]"/>
+				</style>
+			</block>
+			<block>
+				<bind name="visible" value="isHighContrast"/>
+				<styleClass value="$FullsizeAbsolute"/>
+				<style>
+					<backgroundImage value="url:../service_kit/panel_backgrounds/hint_panel_high_contrast.png"/>
+					<background9Slice value="[3]"/>
+				</style>
+			</block>
+		</block>
+		<block>
+			<style>
+				<width value="100%"/>
+				<paddingRight value="16px"/>
+				<paddingLeft value="16px"/>
+				<paddingBottom value="12px"/>
+				<paddingTop value="12px"/>
+			</style>
+			<block>
+				<style>
+					<width value="100%"/>
+				</style>
+				<bind name="instance" value="'TooltipSystemHeaderSubheaderText'; { _headerText: _header }"/>
+			</block>
+			<block className="TooltipSystemHorizontalDivider">
+				<bind name="visible" value="true"/>
+				<style>
+					<width value="100%"/>
+					<height value="2px"/>
+					<marginTop value="12px"/>
+					<marginBottom value="12px"/>
+					<marginRight value="-16px"/>
+					<marginLeft value="-16px"/>
+					<backgroundSize value="fill"/>
+					<backgroundImage value="url:../service_kit/dividers/divider_h.png"/>
+				</style>
+			</block>
+			<block>
+				<style>
+					<width value="100%"/>
+				</style>
+				<bind name="instance" value="'TooltipSystemStatusLine'; {	_unifiedStatus: _unifiedStatus,
+													_text: _status }"/>
+			</block>
+			<block className="TooltipSystemHorizontalDivider">
+				<bind name="visible" value="true"/>
+				<style>
+					<width value="100%"/>
+					<height value="2px"/>
+					<marginTop value="12px"/>
+					<marginBottom value="12px"/>
+					<marginRight value="-16px"/>
+					<marginLeft value="-16px"/>
+					<backgroundSize value="fill"/>
+					<backgroundImage value="url:../service_kit/dividers/divider_h.png"/>
+				</style>
+			</block>
+			<block>
+				<style>
+					<width value="100%"/>
+				</style>
+				<bind name="instance" value="'TooltipSystemDescriptionText'; { _descriptionText: _description }"/>
+			</block>
+		</block>
+	</block>
 	<block className="BattlePassRewardBannerTooltipWrapper">
 		<bind name="entityDH" value="'rewardEntity'; _rewardId"/>
 		<bind name="watchDH" value="'rewardItem'; ['rewardEntity.rewardComponent.evUpdate']; rewardEntity.rewardComponent"/>
@@ -4517,6 +4742,7 @@
 		<bind name="lag" value="'lagAfterAddedToStage'; null; true; 0.4; 'addedToStage'; 3; SC.Common.UBSCOPE_EVENT_DIRECTIONS.DOWN"/>
 		<bind name="firstEntityDH" value="'battlePassEntity'; CC.battlePass"/>
 		<bind name="watchDH" value="'isOnboardingNeeded'; ['battlePassEntity.battlePass.evChanged']; battlePassEntity.battlePass.isOnboardingNeeded"/>
+		<bind name="watchDH" value="'battlePassId'; ['battlePassEntity.battlePass.evChanged']; battlePassEntity.battlePass.id"/>
 		<bind name="collectionDH" value="CC.battlePassReward; 'featuredRewards'; 'featured.sorted'"/>
 		<bind name="action" value="'addedToStage'; isOnboardingNeeded ? 'BattlePassProxyUSS.setBattlePassFlag' : null; {battlePassFlag: SC.Common.BATTLEPASS_SEASON_FLAGS.ONBOARDING_SHOWN}"/>
 		<styleClass value="$Fullsize"/>
@@ -4548,7 +4774,7 @@
 					<alpha value="0.9"/>
 					<textAlign value="center"/>
 				</style>
-				<default_text value="IDS_BATTLEPASS_ONBOARDING_TITLE_UPPER"/>
+				<bind name="text" value="'IDS_BATTLEPASS_ONBOARDING_TITLE_' + battlePassId"/>
 			</block>
 		</block>
 		<block>
@@ -15851,6 +16077,10 @@
 		<bind name="watch" value="'isUIElementHidden'; isShipOverviewEnabled || isDockInputLocked"/>
 		<bind name="transition" value="isUIElementHidden; isUIElementHidden ? 0.4 : 0.25; {alpha: 1}; {alpha: 0}; {alpha: 1}; SC.Common.EASING_FUNCTIONS.IN_QUAD; !isUIElementHidden &amp;&amp; !(inPort) ? 0.15 : 0.5"/>
 		<bind name="style" value="'hitTest'; !isUIElementHidden"/>
+		<bind name="firstEntityDH" value="'dockDataEntity'; CC.dockData"/>
+		<bind name="watchDH" value="'isCinematicViewEnabled';  ['dockDataEntity.dockData.evIsCinematicViewEnabledChanged']; dockDataEntity.dockData.isCinematicViewEnabled"/>
+		<bind name="transition" value="isCinematicViewEnabled; isCinematicViewEnabled ? 0.25 : 0.35; {alpha: 1}; {alpha: 0}; {alpha: 1}; SC.Common.EASING_FUNCTIONS.IN_QUAD"/>
+		<bind name="style" value="'hitTest'; !isCinematicViewEnabled"/>
 		<bind name="firstEntityDH" value="'selfPlayerEntity'; CC.accountSelf"/>
 		<bind name="watchDH" value="'selfPlayerDbId'; 		[]; selfPlayerEntity.accountSimple.dbId"/>
 		<bind name="watchDH" value="'selfPlayerName'; 		['selfPlayerEntity.accountName.evChanged']; selfPlayerEntity.accountName.name"/>
@@ -15865,6 +16095,8 @@
 		<bind name="watchDH" value="'isInStrategicActions'; ['routeEntityisInStrategicActions.route.evIsActiveChanged']; routeEntityisInStrategicActions.route.isActive"/>
 		<bind name="primaryEntityDH" value="'routeEntityisInBarge'; CC.route; SC.Ui_windows.ROUTE.BARGE"/>
 		<bind name="watchDH" value="'isInBarge'; ['routeEntityisInBarge.route.evIsActiveChanged']; routeEntityisInBarge.route.isActive"/>
+		<bind name="primaryEntityDH" value="'routeEntityisInShipToken'; CC.route; SC.Ui_windows.ROUTE.NY_SHIP_TOKEN"/>
+		<bind name="watchDH" value="'isInShipToken'; ['routeEntityisInShipToken.route.evIsActiveChanged']; routeEntityisInShipToken.route.isActive"/>
 		<bind name="primaryEntityDH" value="'routeEntitybargeData'; CC.route; SC.Ui_windows.ROUTE.BARGE"/>
 		<bind name="watchDH" value="'bargeData'; ['routeEntitybargeData.dataComponent.evDataChanged']; routeEntitybargeData.dataComponent.data"/>
 		<bind name="firstEntityDH" value="'dockEntity'; CC.dockDataMarker"/>
@@ -15888,10 +16120,16 @@
 											isLoadingBattle ||
 											isInStrategicActions ||
 											isInNewbieGifts ||
+											isInShipToken ||
 											(isInBarge &amp;&amp; !bargeData.chatPanelVisible)
 											"/>
-		<bind name="watch" value="'isChatContactsHidden'; isInShipyard || isInStrategicActions || (isInBarge &amp;&amp; !bargeData.chatPanelVisible)"/>
-		<bind name="watch" value="'isDivisionHidden'; isInShipyard || isInStrategicActions"/>
+		<bind name="watch" value="'isChatContactsHidden'; 	isInShipyard ||
+											isInStrategicActions ||
+											isInShipToken ||
+											(isInBarge &amp;&amp; !bargeData.chatPanelVisible)"/>
+		<bind name="watch" value="'isDivisionHidden';	isInShipyard ||
+										isInShipToken ||
+										isInStrategicActions"/>
 		<styleClass value="$FullsizeAbsolute"/>
 		<block>
 			<styleClass value="$BottomMenu"/>
@@ -27463,6 +27701,10 @@
 		<bind name="watchDH" value="'isDockInputLocked';  ['dockDataEntity.dockData.evIsDockInputLockedChanged']; dockDataEntity.dockData.isDockInputLocked"/>
 		<bind name="transition" value="isDockInputLocked; 0.15; {alpha: 1}; {alpha: 0}; {alpha: 1}; SC.Common.EASING_FUNCTIONS.IN_QUAD; 0.15"/>
 		<bind name="style" value="'hitTest'; !isDockInputLocked"/>
+		<bind name="firstEntityDH" value="'dockDataEntity'; CC.dockData"/>
+		<bind name="watchDH" value="'isCinematicViewEnabled';  ['dockDataEntity.dockData.evIsCinematicViewEnabledChanged']; dockDataEntity.dockData.isCinematicViewEnabled"/>
+		<bind name="transition" value="isCinematicViewEnabled; isCinematicViewEnabled ? 0.25 : 0.35; {alpha: 1}; {alpha: 0}; {alpha: 1}; SC.Common.EASING_FUNCTIONS.IN_QUAD"/>
+		<bind name="style" value="'hitTest'; !isCinematicViewEnabled"/>
 		<bind name="firstEntityDH" value="'shipAttrs'; CC.shipEconomicAttributes"/>
 		<bind name="lag" value="'lagAfterAddedToStage'; {}; false; 1.5"/>
 		<bind name="request" value="'lagAfterAddedToStage'; 'dockReady'"/>
@@ -27736,6 +27978,7 @@
 					<bind name="watchDH" value="'shipInfo'; ['shipEntity.ship.evUpdate', 'shipEntity.ship.evCurrentSkinChanged']; shipEntity.ship"/>
 					<bind name="collectionDH" value="CC.ownShip; 'playerShips'"/>
 					<bind name="watchDH" value="'canEquipCamouflage'; ['shipEntity.ownShip.evUpdateConfig']; shipEntity.ownShip.canEquipCamouflage"/>
+					<bind name="watch" value="'areExteriorsAvailable'; (shipInfo.tagsMask &amp; (1 &lt;&lt; SC.Ships.SHIP_TAG.HIDE_EXTERIORS)) == 0"/>
 					<bind name="collectionDH" value="CC.battleType; 'selectedBattleTypes'; 'selected'"/>
 					<bind name="watch" value="'selectedBattleType'; selectedBattleTypes[0].battleType.type"/>
 					<bind name="primaryEntityDH" value="'featureEntity_17'; CC.accountFeature; SC.Common.ACCOUNT_FEATURE.BIT_MASKS[17]"/>
@@ -27855,14 +28098,20 @@
 							<bind name="watchDH" value="'unseenEventModernizationsCount'; ['unseenEventModernizations.newContent.evCountChanged']; unseenEventModernizations.newContent.count"/>
 							<bind name="watchDH" value="'dockShipNation'; ['dockShipEntity.ship.evUpdate']; dockShipEntity == null ? '' : dockShipEntity.ship.nation"/>
 							<bind name="watch" value="'isNewEventModernization';	unseenEventModernizationsCount &gt; 0 &amp;&amp; dockShipNation == SC.Common.NATION.EVENTS"/>
-							<bind name="watch" value="'isNewModulesMarker';	(feature_17 == 'new') ||
-												(feature_14 == 'new') ||
-												(feature_12 == 'new' &amp;&amp; (modernizationCollection.length &gt; 0) ||
-												unseenItemCount != 0 ||
-												isNewGameplayFeatures ||
-												isNewDockCardSelector ||
-												isNewLimitedAmmo ||
-												isNewEventModernization)"/>
+							<bind name="primaryEntityDH" value="'unseenEventModules'; CC.newContent; SC.Common.CONTENT_CATEGORY.MODULE"/>
+							<bind name="watchDH" value="'unseenEventModulesCount'; ['unseenEventModules.newContent.evCountChanged']; unseenEventModules.newContent.count"/>
+							<bind name="watch" value="'isEventEquipmentScreen'; portLockedByEvent &amp;&amp; !!eventLobbyExtra['eventShipIDs'] &amp;&amp; shipId == eventLobbyExtra['eventShipIDs']"/>
+							<bind name="watch" value="'isEquipmentUnavailable'; dockShipInfo.group == SC.Ships.SHIP_GROUPS.EVENT"/>
+							<bind name="watch" value="'isNewModulesMarker';	isEventEquipmentScreen	?	unseenEventModulesCount &gt; 0
+																		:	!isEquipmentUnavailable &amp;&amp; (
+																			(feature_17 == 'new') ||
+																			(feature_14 == 'new') ||
+																			(feature_12 == 'new' &amp;&amp; modernizationCollection.length &gt; 0) ||
+																			unseenItemCount != 0 ||
+																			isNewGameplayFeatures ||
+																			isNewDockCardSelector ||
+																			isNewLimitedAmmo ||
+																			isNewEventModernization)"/>
 							<bind name="watch" value="'isSignalsExpired'; doesShipHaveExpiredSignals &amp;&amp; currentPortSubroute != SC.Ui_windows.ROUTE.MANAGEMENT"/>
 							<bind name="name" value="'moduleTabBlock'"/>
 							<bind name="action" value="'click'; 'featureSeen'; {featureIndex: SC.Common.ACCOUNT_FEATURE.NATIONS_TREE}"/>
@@ -27941,7 +28190,7 @@
 							<bind name="watchDH" value="'exteriorsInStorage'; ['installedCamouflageEntity.countComponent.evUpdate']; installedCamouflageEntity.countComponent.value"/>
 							<bind name="watch" value="'isCamouflageExpired'; !!installedCamouflageEntity ? exteriorsInStorage == 0
 																			: false"/>
-							<bind name="watch" value="'isCamouflageAttentionMarkerVisible'; isCamouflageExpired &amp;&amp; !(currentPortSubroute == SC.Ui_windows.ROUTE.EXTERIOR)"/>
+							<bind name="watch" value="'isCamouflageAttentionMarkerVisible'; areExteriorsAvailable &amp;&amp; isCamouflageExpired &amp;&amp; !(currentPortSubroute == SC.Ui_windows.ROUTE.EXTERIOR)"/>
 							<bind name="watch" value="'isNewExteriorMarker'; canEquipCamouflage == true &amp;&amp; feature_15 == 'new'"/>
 							<bind name="action" value="'click'; 'featureSeen'; {featureIndex: SC.Common.ACCOUNT_FEATURE.EXT_CAMOUFLAGE}"/>
 							<block>
@@ -28514,6 +28763,7 @@
 		<bind name="watchDH" value="'shipInfo'; ['shipEntity.ship.evUpdate', 'shipEntity.ship.evCurrentSkinChanged']; shipEntity.ship"/>
 		<bind name="collectionDH" value="CC.ownShip; 'playerShips'"/>
 		<bind name="watchDH" value="'canEquipCamouflage'; ['shipEntity.ownShip.evUpdateConfig']; shipEntity.ownShip.canEquipCamouflage"/>
+		<bind name="watch" value="'areExteriorsAvailable'; (shipInfo.tagsMask &amp; (1 &lt;&lt; SC.Ships.SHIP_TAG.HIDE_EXTERIORS)) == 0"/>
 		<bind name="collectionDH" value="CC.battleType; 'selectedBattleTypes'; 'selected'"/>
 		<bind name="watch" value="'selectedBattleType'; selectedBattleTypes[0].battleType.type"/>
 		<bind name="primaryEntityDH" value="'featureEntity_17'; CC.accountFeature; SC.Common.ACCOUNT_FEATURE.BIT_MASKS[17]"/>
@@ -28633,14 +28883,20 @@
 				<bind name="watchDH" value="'unseenEventModernizationsCount'; ['unseenEventModernizations.newContent.evCountChanged']; unseenEventModernizations.newContent.count"/>
 				<bind name="watchDH" value="'dockShipNation'; ['dockShipEntity.ship.evUpdate']; dockShipEntity == null ? '' : dockShipEntity.ship.nation"/>
 				<bind name="watch" value="'isNewEventModernization';	unseenEventModernizationsCount &gt; 0 &amp;&amp; dockShipNation == SC.Common.NATION.EVENTS"/>
-				<bind name="watch" value="'isNewModulesMarker';	(feature_17 == 'new') ||
-												(feature_14 == 'new') ||
-												(feature_12 == 'new' &amp;&amp; (modernizationCollection.length &gt; 0) ||
-												unseenItemCount != 0 ||
-												isNewGameplayFeatures ||
-												isNewDockCardSelector ||
-												isNewLimitedAmmo ||
-												isNewEventModernization)"/>
+				<bind name="primaryEntityDH" value="'unseenEventModules'; CC.newContent; SC.Common.CONTENT_CATEGORY.MODULE"/>
+				<bind name="watchDH" value="'unseenEventModulesCount'; ['unseenEventModules.newContent.evCountChanged']; unseenEventModules.newContent.count"/>
+				<bind name="watch" value="'isEventEquipmentScreen'; portLockedByEvent &amp;&amp; !!eventLobbyExtra['eventShipIDs'] &amp;&amp; shipId == eventLobbyExtra['eventShipIDs']"/>
+				<bind name="watch" value="'isEquipmentUnavailable'; dockShipInfo.group == SC.Ships.SHIP_GROUPS.EVENT"/>
+				<bind name="watch" value="'isNewModulesMarker';	isEventEquipmentScreen	?	unseenEventModulesCount &gt; 0
+																		:	!isEquipmentUnavailable &amp;&amp; (
+																			(feature_17 == 'new') ||
+																			(feature_14 == 'new') ||
+																			(feature_12 == 'new' &amp;&amp; modernizationCollection.length &gt; 0) ||
+																			unseenItemCount != 0 ||
+																			isNewGameplayFeatures ||
+																			isNewDockCardSelector ||
+																			isNewLimitedAmmo ||
+																			isNewEventModernization)"/>
 				<bind name="watch" value="'isSignalsExpired'; doesShipHaveExpiredSignals &amp;&amp; currentPortSubroute != SC.Ui_windows.ROUTE.MANAGEMENT"/>
 				<bind name="name" value="'moduleTabBlock'"/>
 				<bind name="action" value="'click'; 'featureSeen'; {featureIndex: SC.Common.ACCOUNT_FEATURE.NATIONS_TREE}"/>
@@ -28719,7 +28975,7 @@
 				<bind name="watchDH" value="'exteriorsInStorage'; ['installedCamouflageEntity.countComponent.evUpdate']; installedCamouflageEntity.countComponent.value"/>
 				<bind name="watch" value="'isCamouflageExpired'; !!installedCamouflageEntity ? exteriorsInStorage == 0
 																			: false"/>
-				<bind name="watch" value="'isCamouflageAttentionMarkerVisible'; isCamouflageExpired &amp;&amp; !(currentPortSubroute == SC.Ui_windows.ROUTE.EXTERIOR)"/>
+				<bind name="watch" value="'isCamouflageAttentionMarkerVisible'; areExteriorsAvailable &amp;&amp; isCamouflageExpired &amp;&amp; !(currentPortSubroute == SC.Ui_windows.ROUTE.EXTERIOR)"/>
 				<bind name="watch" value="'isNewExteriorMarker'; canEquipCamouflage == true &amp;&amp; feature_15 == 'new'"/>
 				<bind name="action" value="'click'; 'featureSeen'; {featureIndex: SC.Common.ACCOUNT_FEATURE.EXT_CAMOUFLAGE}"/>
 				<block>
@@ -34499,6 +34755,14 @@
 			<bind name="instance" value="'RewardShip'; {	rewardItem: rewardItem,
 										_isRentHidden: true }"/>
 		</block>
+	</block>
+	<block className="RewardContainerTooltipItemCrewRenderer">
+		<bind name="watch" value="'isCrewSlot'; rewardItem.subtype == SC.Common.REWARD_SUBTYPE.CREW_SLOT"/>
+		<bind name="watch" value="'rendererName'; isCrewSlot ? 'RewardContainerTooltipItemCrewSlot' : 'RewardContainerTooltipItemCrew'"/>
+		<style>
+			<width value="100%"/>
+		</style>
+		<bind name="instance" value="rendererName; {_rewardItem: rewardItem}"/>
 	</block>
 	<block className="RewardContainerTooltipItemCrew">
 		<bind name="watchDH" value="'isNationlessCrew'; ['_rewardItem.params.evChanged']; _rewardItem.params &amp;&amp; !_rewardItem.params.specializationID"/>
@@ -53699,21 +53963,22 @@
 		<bind name="watch" value="'finalPrice'; eventPriceEntity ? eventPriceEntity.itemPrice.finalPrice : modernizationPriceInfo.finalPrice"/>
 		<bind name="watch" value="'priceDeficit'; finalPrice - curCurrencyResource"/>
 		<bind name="watchDH" value="'numInStorage';		['itemToMountEntity.modernization.evNumInStorageChanged'];	itemToMountEntity.modernization.numInStorage"/>
+		<bind name="watch" value="'isAvailableInStorage'; numInStorage &gt; 0"/>
 		<bind name="watchDH" value="'isRecommended';		['itemToMountEntity.modernization.evIsRecommendedChanged'];	itemToMountEntity.modernization.isRecommended"/>
 		<bind name="watch" value="'isEventPurchase'; eventPriceEntity != null &amp;&amp; numInStorage == 0"/>
 		<bind name="watch" value="'itemToMountName'; tr('IDS_TITLE_' + toUpperCase(name))"/>
 		<bind name="watch" value="'itemToMountType'; 'IDS_MODERNIZATION_' + toUpperCase(type)"/>
-		<bind name="watch" value="'questionText'; numInStorage &gt; 0	? 'IDS_QUESTION_INSTALL'
+		<bind name="watch" value="'questionText'; isAvailableInStorage	? 'IDS_QUESTION_INSTALL'
 													: isEventPurchase	?	'IDS_QUESTION_PURCHASE_FOR'
 																		:	'IDS_QUESTION_PURCHASE_AND_INSTALL_FOR'"/>
-		<bind name="watch" value="'isBuyAvailable';	(priceDeficit &lt;= 0) || (numInStorage &gt; 0)"/>
+		<bind name="watch" value="'isBuyAvailable';	(priceDeficit &lt;= 0) || isAvailableInStorage"/>
 		<bind name="watch" value="'currenciesPanelPrices'; [{currency: curCurrency,	finalPrice: -finalPrice}]"/>
 		<style>
 			<width value="100%"/>
 			<align value="center"/>
 		</style>
 		<block>
-			<bind name="visible" value="numInStorage &lt;= 0"/>
+			<bind name="visible" value="!isAvailableInStorage"/>
 			<bind name="appear" value="'addedToStage'; 0; 0; {alpha: 0}; {alpha: 0}; SC.Common.EASING_FUNCTIONS.OUT_QUAD"/>
 			<bind name="appear" value="'lagAfterAddedToStage'; 0.15; 1*0.075; {alpha: 0, top: 10}; {alpha: 1, top: 0}; SC.Common.EASING_FUNCTIONS.OUT_QUAD"/>
 			<bind name="appear" value="'startHide'; 0.15; 1 * 0.055; {alpha: 1, top: 0}; {alpha: 0, top: -10}; SC.Common.EASING_FUNCTIONS.IN_QUAD"/>
@@ -53733,7 +53998,7 @@
 				<marginBottom value="16px"/>
 				<backgroundColor value="0x01000000"/>
 			</style>
-			<bind name="style" value="'marginTop'; numInStorage &gt; 0 ? 12 : 0"/>
+			<bind name="style" value="'marginTop'; isAvailableInStorage ? 12 : 0"/>
 			<bind name="tooltip" value="'ModernizationTooltip';	{_modernizationEntityId: _itemToMountEntityId, _noMouseInstruction: true, _isInstalled: false }; TooltipBehaviour.simple"/>
 			<bind name="instance" value="'ModalWindowSystemExpendableIconWithHeaderAndSubheader';	{	_headerIconType:	3,
 																						_unifiedStatus:		SC.Ui_styles.UNIFIED_STATUS.DEFAULT,
@@ -53883,7 +54148,7 @@
 													_label: 'IDS_YES',
 													_focusIndex: 1,
 													_defaultFocused: true,
-													_clickInterval: 2000
+													_clickInterval: !isAvailableInStorage ? 2000 : 150
 												}"/>
 				</block>
 			</block>
@@ -85121,6 +85386,14 @@
 											_tipPositioning: 'right',
 											_offset: 1,
 											_pointerOffset: '-8px'}"/>
+		<bind name="instance" value="'NewGuidingTipHub';  {	_newTipId: SC.Context_guiding_tip.TIP_TYPE.BATTLEPASS_EVENT_CHAPTER_1_START,
+											_tipPositioning: 'right',
+											_offset: 1,
+											_pointerOffset: '-8px'}"/>
+		<bind name="instance" value="'NewGuidingTipHub';  {	_newTipId: SC.Context_guiding_tip.TIP_TYPE.BATTLEPASS_EVENT_CHAPTER_2_START,
+											_tipPositioning: 'right',
+											_offset: 1,
+											_pointerOffset: '-8px'}"/>
 	</block>
 	<block className="PromoRewardBanner">
 		<bind name="controller" value="'lesta.unbound.controls.UbInteractiveController'"/>
@@ -101046,7 +101319,7 @@
 		<bind name="watchDH" value="'eventLobbyExtra';  				['dockDataEntity.dockData.evEventLobbyExtraChanged']; dockDataEntity.dockData.eventLobbyExtra"/>
 		<bind name="collectionDH" value="CC.battleType; 'eventsWithLobby'; 'common.eventsWithLobby'"/>
 		<bind name="watch" value="'isAnyEventLobbyAvailable'; eventsWithLobby.length &gt; 0"/>
-		<bind name="watch" value="'isEventLobbyBannerEnabled'; portLockedByEvent || isAnyEventLobbyAvailable"/>
+		<bind name="watch" value="'isEventLobbyBannerEnabled'; portLockedByEvent"/>
 		<bind name="primaryEntityDH" value="'metashopIntroNewTip'; 		CC.newGuidingTip; SC.Context_guiding_tip.TIP_TYPE.METASHOP_INTRO"/>
 		<bind name="primaryEntityDH" value="'metashopIntroRepeatNewTip'; CC.newGuidingTip; SC.Context_guiding_tip.TIP_TYPE.METASHOP_INTRO_REPEAT"/>
 		<bind name="primaryEntityDH" value="'metashopSpecialNewTip'; 	CC.newGuidingTip; SC.Context_guiding_tip.TIP_TYPE.METASHOP"/>
@@ -101092,7 +101365,7 @@
 		<bind name="watch" value="'isNarrativeCampaignBannerVisible'; hasNarrativeCampaign &amp;&amp; narrativeCampaignFinishTime &gt;= serverTime &amp;&amp; portLockedByEvent"/>
 		<bind name="collectionDH" value="CC.grandStrategyPass; 'grandStrategyPassCollection'"/>
 		<bind name="watchDH" value="'hasGSPPass'; ['grandStrategyPassCollection.evAdded', 'grandStrategyPassCollection.evRemoved', 'grandStrategyPassCollection.evChanged']; grandStrategyPassCollection.length &gt; 0"/>
-		<bind name="watch" value="'isGSPVisible'; hasGSPPass &amp;&amp; grandStrategyPassFinishTime &gt;= serverTime"/>
+		<bind name="watch" value="'isGSPVisible'; !portLockedByEvent &amp;&amp; hasGSPPass &amp;&amp; grandStrategyPassFinishTime &gt;= serverTime"/>
 		<bind name="entityDH" value="'grandStrategyPassEntity'; grandStrategyPassCollection[0].id"/>
 		<bind name="watchDH" value="'grandStrategyPassComponent'; ['grandStrategyPassEntity.grandStrategyPass.evChanged']; grandStrategyPassEntity.grandStrategyPass"/>
 		<bind name="watchDH" value="'grandStrategyPassFinishTime'; ['grandStrategyPassComponent.evChanged']; grandStrategyPassComponent ? grandStrategyPassComponent.finishTime : ''"/>
@@ -101338,18 +101611,12 @@
 					<bind name="firstEntityDH" value="'arcEventEntity'; CC.arcEvent"/>
 					<bind name="watchDH" value="'state'; ['arcEventEntity.arcEvent.evEventStateChanged']; arcEventEntity.arcEvent.state"/>
 					<bind name="watch" value="'isArcEventBannerVisible'; state &amp; (1 &lt;&lt; SC.Sse.RVR_EVENT_STATE.EVENT_ACTIVE)"/>
-					<bind name="instance" value="'ArcEventBanner'; isArcEventBannerVisible ? {} : null"/>
-				</block>
-				<block>
-					<bind name="firstEntityDH" value="'strategicActionsEntity'; CC.strategicActionsEvent"/>
-					<bind name="watchDH" value="'strategicActionsEventState'; ['strategicActionsEntity.strategicActionsEvent.evStateChanged']; strategicActionsEntity.strategicActionsEvent.state"/>
-					<bind name="watch" value="'isStrategicActionsVisible'; isIn(strategicActionsEventState, SC.Common.STRATEGIC_ACTIONS_EVENT_STATE.ACTIVE_STATES)"/>
-					<bind name="instance" value="'StrategicActionsBanner'; isStrategicActionsVisible ? {} : null"/>
+					<bind name="instance" value="'ArcEventBanner'; isArcEventBannerVisible &amp;&amp; !portLockedByEvent ? {} : null"/>
 				</block>
 				<block>
 					<bind name="firstEntityDH" value="'shipyardBannerStateEntity'; CC.shipyardBannerState"/>
 					<bind name="watchDH" value="'shipyardVisible'; ['shipyardBannerStateEntity.shipyardBannerState.evUpdate']; shipyardBannerStateEntity.shipyardBannerState.visible"/>
-					<bind name="instance" value="'ShipyardBanner'; feature_9 != 'locked' &amp;&amp; shipyardVisible ? {} : null"/>
+					<bind name="instance" value="'ShipyardBanner'; feature_9 != 'locked' &amp;&amp; shipyardVisible &amp;&amp; !portLockedByEvent ? {} : null"/>
 				</block>
 				<block>
 					<bind name="collectionDH" value="CC.accountPromoRewardBanner; 'promoRewardCollection'; 'upcoming.sorted'"/>
@@ -101396,7 +101663,7 @@
 					<bind name="watchDH" value="'feature_9'; ['featureEntity_9.accountFeature.evStateChanged']; featureEntity_9.accountFeature.state"/>
 					<bind name="watch" value="'featureState'; feature_9"/>
 					<bind name="action" value="''; 'featureSeen'; {featureIndex: 9}"/>
-					<bind name="watch" value="'showProspectiveEventBanner'; feature_9 != 'locked'"/>
+					<bind name="watch" value="'showProspectiveEventBanner'; feature_9 != 'locked' &amp;&amp; !portLockedByEvent"/>
 					<bind name="instance" value="'ProspectiveEventLeftBanner'; isProspectiveBannerActive &amp;&amp; showProspectiveEventBanner ? {} : null"/>
 				</block>
 				<block>
@@ -101480,7 +101747,12 @@
 					<bind name="watchDH" value="'warEnabled';		['cwInfoEntity.clanWarsInfo.evChanged']; cwInfoEntity.clanWarsInfo.warEnabled"/>
 					<bind name="watchDH" value="'roundEndTimestamp'; ['cwInfoEntity.clanWarsInfo.evChanged']; cwInfoEntity.clanWarsInfo.roundEndTimestamp"/>
 					<bind name="watch" value="'isStageTimeUp'; serverTime &gt;= roundEndTimestamp"/>
-					<bind name="instance" value="'CasualCvcBanner'; !!clanId &amp;&amp; clanParticipate &amp;&amp; warEnabled &amp;&amp; !isStageTimeUp ? {} : null"/>
+					<bind name="watch" value="'isCvcBannerAvailable';	!portLockedByEvent &amp;&amp; 
+														!!clanId &amp;&amp; 
+														clanParticipate &amp;&amp; 
+														warEnabled &amp;&amp; 
+														!isStageTimeUp"/>
+					<bind name="instance" value="'CasualCvcBanner'; isCvcBannerAvailable ? {} : null"/>
 				</block>
 				<block>
 					<bind name="instance" value="'IngameNewsBanner'; !portLockedByEvent &amp;&amp; curAccountLevel &gt; 1 ? {} : none"/>
@@ -104276,8 +104548,6 @@
 		<bind name="watchDH" value="'isShipOverviewEnabled';  ['dockDataEntity.dockData.evIsShipOverviewEnabledChanged']; dockDataEntity.dockData.isShipOverviewEnabled"/>
 		<bind name="watchDH" value="'isDockInputLocked';  ['dockDataEntity.dockData.evIsDockInputLockedChanged']; dockDataEntity.dockData.isDockInputLocked"/>
 		<bind name="watch" value="'isCarouselHidden'; isShipOverviewEnabled || isDockInputLocked"/>
-		<bind name="primaryEntityDH" value="'routeEntityisInCustomShipPreview'; CC.route; SC.Ui_windows.ROUTE.CUSTOM_SHIP_PREVIEW"/>
-		<bind name="watchDH" value="'isInCustomShipPreview'; ['routeEntityisInCustomShipPreview.route.evIsActiveChanged']; routeEntityisInCustomShipPreview.route.isActive"/>
 		<bind name="primaryEntityDH" value="'isInRoutefullRouteEntity'; CC.route; SC.Ui_windows.ROUTE.PORT"/>
 		<bind name="watchDH" value="'isInRoute'; ['isInRoutefullRouteEntity.route.evIsActiveChanged']; isInRoutefullRouteEntity.route.isActive"/>
 		<bind name="watchDH" value="'currentPortSubroute'; ['isInRoutefullRouteEntity.route.evActiveChildChanged']; isInRoutefullRouteEntity.route.activeChild"/>
@@ -104285,8 +104555,7 @@
 		<bind name="watchDH" value="'availablePortSubroutes'; ['isInRoutefullRouteEntity.route.evChildrenChanged']; isInRoutefullRouteEntity.route.children"/>
 		<bind name="watch" value="'carouselVisibility'; (SC.Ui_windows.ROUTE.CAROUSEL_VISIBLE.indexOf(currentPortSubroute) &gt;= 0 || 
 										isCrewModalWindow || 
-										isEconomicsModalWindow || 
-										isInCustomShipPreview) &amp;&amp;
+										isEconomicsModalWindow) &amp;&amp;
 										delayedShowCarousel &amp;&amp; !isCarouselHidden"/>
 		<bind name="fade" value="carouselVisibility;	carouselVisibility ? 0.15 : 0.4; {alpha: 0, top: 10};
 																	{alpha: 1, top: 0};
